@@ -179,13 +179,13 @@ p{margin:0 0 16px; max-width:60ch;}
       <div class="row">
         <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8M9.5 9L12 17M8 6h3M15.5 9l-1-3h2"/></svg>Bike Demand Forecasting</h3>
         <span class="meta">Python</span>
-        <p>Forecasting how many bikes will be in demand over time.</p>
+        <p>Forecasts hourly bike demand with a chronological 70/30 split (the last 30%, about Aug to Dec 2012, held out) so the model predicts the future from the past without leaking neighbouring hours. Compared linear regression, random forest and gradient boosting and kept the lowest test RMSE: gradient boosting, RMSE 73.76, R² 0.888 (linear baseline R² 0.298), off by about 49 bikes per hour on mean demand of about 190. Served through Flask.</p>
         <div class="links"><a rel="noopener" href="https://github.com/Ronnaaannnn/bike-demand-forecasting">bike-demand-forecasting</a></div>
       </div>
       <div class="row">
         <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Credit Card Fraud Detection</h3>
         <span class="meta">Python</span>
-        <p>Spotting fraudulent credit card transactions with machine learning.</p>
+        <p>Spots fraudulent credit card transactions with machine learning. On a held-out test set of 85,443 transactions it caught 111 of 148 frauds (recall 0.75, precision 0.91, AUPRC 0.81); fraud is only 0.17% of the data.</p>
         <div class="links"><a rel="noopener" href="https://github.com/Ronnaaannnn/Credit-Card-Fraud-Detectionn">Credit-Card-Fraud-Detectionn</a></div>
       </div>
       <div class="row">
@@ -197,13 +197,13 @@ p{margin:0 0 16px; max-width:60ch;}
       <div class="row">
         <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Big Data Project</h3>
         <span class="meta">Jupyter Notebook</span>
-        <p>A big data analysis project, worked through in a notebook.</p>
+        <p>Predicts daily bus arrivals per stop (bus stop congestion) from UK bus timetable data (BODDS), about 36.8M stop visits. I used PySpark to sample 200,000 rows from parquet and aggregate them to 87,261 stop-day records, cleaned them (deduplication, outlier capping, log transform), engineered 8 features and kept 16 of 27 with SelectKBest. Linear regression, random forest and gradient boosting were compared with 5-fold cross-validation on a 70/30 split; gradient boosting won with test R² 0.998 and MAE 0.02 buses per day. Seven Jupyter notebooks plus a Tkinter app for predictions.</p>
         <div class="links"><a rel="noopener" href="https://github.com/Ronnaaannnn/BIG-DATA-PROJECT">BIG-DATA-PROJECT</a></div>
       </div>
       <div class="row">
         <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M9.5 11h5M10.5 11c0 3-1.5 4.5-3 6h9c-1.5-1.5-3-3-3-6M6 20h12"/></svg>Chess Bot</h3>
         <span class="meta">Python</span>
-        <p>A bot that plays chess.</p>
+        <p>A desktop chess game in Python (Tkinter and python-chess) where you play White or Black against an ML bot. A Random Forest trained on the opening moves of 1,000 games predicts the next move from 10 board features such as material difference, check, castling rights and centre control. The bot tries the model's top 3 predictions and falls back to capture-and-check heuristics when none is legal.</p>
         <div class="links"><a rel="noopener" href="https://github.com/Ronnaaannnn/Chess_bot">Chess_bot</a></div>
       </div>
       <p class="note" style="margin-top:16px">More on <a rel="noopener" href="https://github.com/Ronnaaannnn?tab=repositories">GitHub</a>.</p>
